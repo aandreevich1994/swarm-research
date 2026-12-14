@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "rectangle_5m",
+  "world": "swarm_test",
+  "vehicle": "x500_0",
+  "mission": {
+    "type": "waypoints",
+    "tolerance_m": 0.5,
+    "hold_s": 2,
+    "timeout_s": 60,
+    "points": [
+      {"name": "takeoff", "ned": [0, 0, -3]},
+      {"name": "north", "ned": [5, 0, -3]},
+      {"name": "north_east", "ned": [5, 5, -3]},
+      {"name": "east", "ned": [0, 5, -3]},
+      {"name": "return", "ned": [0, 0, -3]}
+    ]
+  }
+}

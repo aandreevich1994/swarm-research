@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "name": "fleet_hover_3m",
+  "description": "Три X500 одновременно взлетают на 3 м относительно собственного старта, зависают 5 секунд и приземляются.",
+  "type": "fleet_hover",
+  "world": "swarm_test",
+  "required_agents": 3,
+  "height_m": 3.0,
+  "hold_s": 5.0
+}

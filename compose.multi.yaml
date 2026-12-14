@@ -1,0 +1,21 @@
+# Experimental fleet-only Compose override.
+# Preserve stable single-drone mode and expose the SAME fleet configuration to
+# both Gazebo/PX4 launcher and ROS 2 mission runner.
+services:
+  gazebo:
+    environment:
+      SWARM_HEADLESS: "${SWARM_HEADLESS:-0}"
+      SWARM_SIM_SEED: "${SWARM_SIM_SEED:-42}"
+      SWARM_FLEET_CONFIG: "${SWARM_FLEET_CONFIG:-}"
+      SWARM_ARUCO_CAMERAS: "${SWARM_ARUCO_CAMERAS:-0}"
+    entrypoint: ["/bin/bash", "/workspace/docker/start-multi.sh"]
+    volumes:
+      - ./docker/start-multi.sh:/workspace/docker/start-multi.sh:ro
+      - ./library/fleets:/workspace/fleets:ro
+  ros2:
+    environment:
+      SWARM_SIM_SEED: "${SWARM_SIM_SEED:-42}"
+      SWARM_FLEET_CONFIG: "${SWARM_FLEET_CONFIG:-}"
+      SWARM_ARUCO_CAMERAS: "${SWARM_ARUCO_CAMERAS:-0}"
+    volumes:
+      - ./library/fleets:/workspace/fleets:ro

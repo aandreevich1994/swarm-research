@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "px4_x500",
+  "name": "PX4 X500",
+  "vehicle_type": "multirotor",
+  "autopilot": {"type": "px4", "airframe_id": 4001},
+  "simulation": {"engine": "gazebo", "model": "gz_x500", "built_in": true},
+  "capabilities": {"hover": true, "vertical_takeoff": true, "waypoint_navigation": true},
+  "sensors": ["imu", "gps", "barometer", "magnetometer"]
+}

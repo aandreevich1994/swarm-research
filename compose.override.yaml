@@ -1,0 +1,5 @@
+services:
+  gazebo:
+    volumes:
+      - ./docker/start.sh:/workspace/docker/start.sh:ro
+    entrypoint: ["/bin/bash", "/workspace/docker/start.sh"]

@@ -1,0 +1,8 @@
+# Compose builds use only the Dockerfiles and the Gazebo entrypoint.
+# ROS sources, worlds and fleet configuration are mounted at runtime.
+**
+!docker/
+!docker/Dockerfile
+!docker/Dockerfile.ros2
+!docker/Dockerfile.svg
+!docker/start.sh

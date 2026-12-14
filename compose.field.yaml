@@ -1,0 +1,10 @@
+# Added only when swarm_field is selected in the GUI.
+services:
+  gazebo:
+    environment:
+      SWARM_WORLD: swarm_field
+    volumes:
+      - ./library/worlds/swarm_field:/workspace/swarm_field:ro
+  ros2:
+    environment:
+      SWARM_WORLD: swarm_field

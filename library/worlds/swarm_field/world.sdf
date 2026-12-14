@@ -1,0 +1,2972 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="swarm_field">
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu" />
+    <plugin filename="gz-sim-air-pressure-system" name="gz::sim::systems::AirPressure" />
+    <plugin filename="gz-sim-magnetometer-system" name="gz::sim::systems::Magnetometer" />
+    <plugin filename="gz-sim-navsat-system" name="gz::sim::systems::NavSat" />
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <world_frame_orientation>ENU</world_frame_orientation>
+      <latitude_deg>56.4884</latitude_deg>
+      <longitude_deg>84.9480</longitude_deg>
+      <elevation>100</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
+    <gravity>0 0 -9.8</gravity>
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+    <model name="environment">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <model name="ground">
+        <static>true</static>
+        <pose>0 0 0 0 0 0</pose>
+        <link name="body">
+          <collision name="ground_collision">
+            <geometry>
+              <plane>
+                <normal>0 0 1</normal>
+                <size>200 200</size>
+              </plane>
+            </geometry>
+          </collision>
+          <visual name="grass">
+            <geometry>
+              <mesh>
+                <scale>2 2 1</scale>
+                <uri>/workspace/swarm_field/meshes/grass.obj</uri>
+              </mesh>
+            </geometry>
+            <material>
+              <ambient>1 1 1 1</ambient>
+              <diffuse>1 1 1 1</diffuse>
+              <specular>0.05 0.05 0.05 1</specular>
+              <pbr>
+                <metal>
+                  <albedo_map>/workspace/swarm_field/textures/grass.png</albedo_map>
+                  <roughness>1</roughness>
+                  <metalness>0</metalness>
+                </metal>
+              </pbr>
+            </material>
+          </visual>
+        </link>
+      </model>
+      <model name="walls">
+        <static>true</static>
+        <pose>0 0 0 0 0 0</pose>
+        <model name="brick_wall_01">
+          <static>true</static>
+          <pose>21 0 1.2 0 0 1.5707963267948966</pose>
+          <link name="body">
+            <collision name="wall_collision">
+              <geometry>
+                <box>
+                  <size>6 0.3 2.4</size>
+                </box>
+              </geometry>
+            </collision>
+            <visual name="brick">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/wall.obj</uri>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>1 1 1 1</ambient>
+                <diffuse>1 1 1 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+                <pbr>
+                  <metal>
+                    <albedo_map>/workspace/swarm_field/textures/brick.png</albedo_map>
+                    <roughness>1</roughness>
+                    <metalness>0</metalness>
+                  </metal>
+                </pbr>
+              </material>
+            </visual>
+          </link>
+        </model>
+        <model name="brick_wall_02">
+          <static>true</static>
+          <pose>21 8 1.2 0 0 1.5707963267948966</pose>
+          <link name="body">
+            <collision name="wall_collision">
+              <geometry>
+                <box>
+                  <size>6 0.3 2.4</size>
+                </box>
+              </geometry>
+            </collision>
+            <visual name="brick">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/wall.obj</uri>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>1 1 1 1</ambient>
+                <diffuse>1 1 1 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+                <pbr>
+                  <metal>
+                    <albedo_map>/workspace/swarm_field/textures/brick.png</albedo_map>
+                    <roughness>1</roughness>
+                    <metalness>0</metalness>
+                  </metal>
+                </pbr>
+              </material>
+            </visual>
+          </link>
+        </model>
+        <model name="brick_wall_03">
+          <static>true</static>
+          <pose>-22 8 1.2 0 0 0</pose>
+          <link name="body">
+            <collision name="wall_collision">
+              <geometry>
+                <box>
+                  <size>6 0.3 2.4</size>
+                </box>
+              </geometry>
+            </collision>
+            <visual name="brick">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/wall.obj</uri>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>1 1 1 1</ambient>
+                <diffuse>1 1 1 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+                <pbr>
+                  <metal>
+                    <albedo_map>/workspace/swarm_field/textures/brick.png</albedo_map>
+                    <roughness>1</roughness>
+                    <metalness>0</metalness>
+                  </metal>
+                </pbr>
+              </material>
+            </visual>
+          </link>
+        </model>
+        <model name="brick_wall_04">
+          <static>true</static>
+          <pose>-14 22 1.2 0 0 0</pose>
+          <link name="body">
+            <collision name="wall_collision">
+              <geometry>
+                <box>
+                  <size>6 0.3 2.4</size>
+                </box>
+              </geometry>
+            </collision>
+            <visual name="brick">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/wall.obj</uri>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>1 1 1 1</ambient>
+                <diffuse>1 1 1 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+                <pbr>
+                  <metal>
+                    <albedo_map>/workspace/swarm_field/textures/brick.png</albedo_map>
+                    <roughness>1</roughness>
+                    <metalness>0</metalness>
+                  </metal>
+                </pbr>
+              </material>
+            </visual>
+          </link>
+        </model>
+        <model name="brick_wall_05">
+          <static>true</static>
+          <pose>6 -22 1.2 0 0 0</pose>
+          <link name="body">
+            <collision name="wall_collision">
+              <geometry>
+                <box>
+                  <size>6 0.3 2.4</size>
+                </box>
+              </geometry>
+            </collision>
+            <visual name="brick">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/wall.obj</uri>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>1 1 1 1</ambient>
+                <diffuse>1 1 1 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+                <pbr>
+                  <metal>
+                    <albedo_map>/workspace/swarm_field/textures/brick.png</albedo_map>
+                    <roughness>1</roughness>
+                    <metalness>0</metalness>
+                  </metal>
+                </pbr>
+              </material>
+            </visual>
+          </link>
+        </model>
+        <model name="brick_wall_06">
+          <static>true</static>
+          <pose>15 -22 1.2 0 0 0</pose>
+          <link name="body">
+            <collision name="wall_collision">
+              <geometry>
+                <box>
+                  <size>6 0.3 2.4</size>
+                </box>
+              </geometry>
+            </collision>
+            <visual name="brick">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/wall.obj</uri>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>1 1 1 1</ambient>
+                <diffuse>1 1 1 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+                <pbr>
+                  <metal>
+                    <albedo_map>/workspace/swarm_field/textures/brick.png</albedo_map>
+                    <roughness>1</roughness>
+                    <metalness>0</metalness>
+                  </metal>
+                </pbr>
+              </material>
+            </visual>
+          </link>
+        </model>
+      </model>
+      <model name="vegetation">
+        <static>true</static>
+        <pose>0 0 0 0 0 0</pose>
+        <model name="tree_01">
+          <static>true</static>
+          <pose>-30 -22 0 0 0 0.0</pose>
+          <link name="body">
+            <collision name="trunk_collision">
+              <pose>0.0 0.0 0.7620616362368788 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.22502465273695152</radius>
+                  <length>1.5241232724737577</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <visual name="trunk">
+              <pose>0.0 0.0 0.7620616362368788 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.22502465273695152</radius>
+                  <length>1.5241232724737577</length>
+                </cylinder>
+              </geometry>
+              <material>
+                <ambient>0.30 0.17 0.08 1</ambient>
+                <diffuse>0.30 0.17 0.08 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <visual name="canopy">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/canopy.obj</uri>
+                  <scale>0.937603 0.937603 0.923711</scale>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>0.13 0.35 0.12 1</ambient>
+                <diffuse>0.13 0.35 0.12 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <collision name="canopy_0_0">
+              <pose>0.0 0.0 1.3701714267693377 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.8000876541758278</radius>
+                  <length>0.6158073828176799</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_1">
+              <pose>0.0 0.0 1.9859788095870177 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.4094198542852869</radius>
+                  <length>0.6158073828176799</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_2">
+              <pose>0.0 0.0 2.6017861924046977 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.018752054394745962</radius>
+                  <length>0.6158073828176799</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_0">
+              <pose>0.0 0.0 2.278487316425416 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.6438205342196114</radius>
+                  <length>0.5850170136767959</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_1">
+              <pose>0.0 0.0 2.863504330102211 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.3312862943071787</radius>
+                  <length>0.5850170136767959</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_2">
+              <pose>0.0 0.0 3.4485213437790074 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.018752054394745962</radius>
+                  <length>0.5850170136767959</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_0">
+              <pose>0.0 0.0 3.0790369140883995 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.4750520446668977</radius>
+                  <length>0.5234362753950279</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_1">
+              <pose>0.0 0.0 3.6024731894834274 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.24690204953082184</radius>
+                  <length>0.5234362753950279</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_2">
+              <pose>0.0 0.0 4.125909464878456 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.018752054394745962</radius>
+                  <length>0.5234362753950279</length>
+                </cylinder>
+              </geometry>
+            </collision>
+          </link>
+        </model>
+        <model name="tree_02">
+          <static>true</static>
+          <pose>-26 -15 0 0 0 0.47</pose>
+          <link name="body">
+            <collision name="trunk_collision">
+              <pose>0.0 0.0 0.8174277704070217 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2642377654974103</radius>
+                  <length>1.6348555408140435</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <visual name="trunk">
+              <pose>0.0 0.0 0.8174277704070217 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2642377654974103</radius>
+                  <length>1.6348555408140435</length>
+                </cylinder>
+              </geometry>
+              <material>
+                <ambient>0.30 0.17 0.08 1</ambient>
+                <diffuse>0.30 0.17 0.08 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <visual name="canopy">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/canopy.obj</uri>
+                  <scale>1.100991 1.100991 0.990822</scale>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>0.18 0.42 0.14 1</ambient>
+                <diffuse>0.18 0.42 0.14 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <collision name="canopy_0_0">
+              <pose>0.0 0.0 1.4697186174994936 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.9395120551019035</radius>
+                  <length>0.6605476932581994</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_1">
+              <pose>0.0 0.0 2.130266310757693 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.4807659344466772</radius>
+                  <length>0.6605476932581994</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_2">
+              <pose>0.0 0.0 2.790814004015892 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.02201981379145086</radius>
+                  <length>0.6605476932581994</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_0">
+              <pose>0.0 0.0 2.444026465055338 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.756013606839813</radius>
+                  <length>0.6275203085952894</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_1">
+              <pose>0.0 0.0 3.0715467736506272 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.3890167103156319</radius>
+                  <length>0.6275203085952894</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_2">
+              <pose>0.0 0.0 3.699067082245917 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.02201981379145086</radius>
+                  <length>0.6275203085952894</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_0">
+              <pose>0.0 0.0 3.302738466290997 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.5578352827167552</radius>
+                  <length>0.5614655392694695</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_1">
+              <pose>0.0 0.0 3.8642040055604667 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.289927548254103</radius>
+                  <length>0.5614655392694695</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_2">
+              <pose>0.0 0.0 4.425669544829936 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.02201981379145086</radius>
+                  <length>0.5614655392694695</length>
+                </cylinder>
+              </geometry>
+            </collision>
+          </link>
+        </model>
+        <model name="tree_03">
+          <static>true</static>
+          <pose>-32 -8 0 0 0 0.94</pose>
+          <link name="body">
+            <collision name="trunk_collision">
+              <pose>0.0 0.0 0.8555592000468573 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.23541986215420443</radius>
+                  <length>1.7111184000937145</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <visual name="trunk">
+              <pose>0.0 0.0 0.8555592000468573 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.23541986215420443</radius>
+                  <length>1.7111184000937145</length>
+                </cylinder>
+              </geometry>
+              <material>
+                <ambient>0.30 0.17 0.08 1</ambient>
+                <diffuse>0.30 0.17 0.08 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <visual name="canopy">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/canopy.obj</uri>
+                  <scale>0.980916 0.980916 1.037041</scale>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>0.10 0.30 0.15 1</ambient>
+                <diffuse>0.10 0.30 0.15 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <collision name="canopy_0_0">
+              <pose>0.0 0.0 1.538278157660006 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.8370483987705049</radius>
+                  <length>0.6913609697348342</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_1">
+              <pose>0.0 0.0 2.22963912739484 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.4283333603083443</radius>
+                  <length>0.6913609697348342</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_2">
+              <pose>0.0 0.0 2.9210000971296743 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.019618321846183704</radius>
+                  <length>0.6913609697348342</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_0">
+              <pose>0.0 0.0 2.5580355880188868 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.6735623833856406</radius>
+                  <length>0.6567929212480924</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_1">
+              <pose>0.0 0.0 3.2148285092669786 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.34659035261591215</radius>
+                  <length>0.6567929212480924</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_2">
+              <pose>0.0 0.0 3.8716214305150713 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.019618321846183704</radius>
+                  <length>0.6567929212480924</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_0">
+              <pose>0.0 0.0 3.4568048486741705 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.49699748676998723</radius>
+                  <length>0.5876568242746091</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_1">
+              <pose>0.0 0.0 4.0444616729487795 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2583079043080855</radius>
+                  <length>0.5876568242746091</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_2">
+              <pose>0.0 0.0 4.632118497223389 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.019618321846183704</radius>
+                  <length>0.5876568242746091</length>
+                </cylinder>
+              </geometry>
+            </collision>
+          </link>
+        </model>
+        <model name="tree_04">
+          <static>true</static>
+          <pose>-28 1 0 0 0 1.41</pose>
+          <link name="body">
+            <collision name="trunk_collision">
+              <pose>0.0 0.0 0.8868610692235595 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.21810795981974218</radius>
+                  <length>1.773722138447119</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <visual name="trunk">
+              <pose>0.0 0.0 0.8868610692235595 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.21810795981974218</radius>
+                  <length>1.773722138447119</length>
+                </cylinder>
+              </geometry>
+              <material>
+                <ambient>0.30 0.17 0.08 1</ambient>
+                <diffuse>0.30 0.17 0.08 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <visual name="canopy">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/canopy.obj</uri>
+                  <scale>0.908783 0.908783 1.074983</scale>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>0.13 0.35 0.12 1</ambient>
+                <diffuse>0.13 0.35 0.12 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <collision name="canopy_0_0">
+              <pose>0.0 0.0 1.594558286078723 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.7754949682479724</radius>
+                  <length>0.7166554094735834</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_1">
+              <pose>0.0 0.0 2.3112136955523064 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.39683531578314213</radius>
+                  <length>0.7166554094735834</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_2">
+              <pose>0.0 0.0 3.0278691050258897 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.01817566331831185</radius>
+                  <length>0.7166554094735834</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_0">
+              <pose>0.0 0.0 2.651625015052259 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.6240311072620403</radius>
+                  <length>0.6808226389999043</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_1">
+              <pose>0.0 0.0 3.332447654052163 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.32110338529017607</radius>
+                  <length>0.6808226389999043</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_2">
+              <pose>0.0 0.0 4.013270293052067 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.01817566331831185</radius>
+                  <length>0.6808226389999043</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_0">
+              <pose>0.0 0.0 3.583277047367917 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.46045013739723356</radius>
+                  <length>0.6091570980525459</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_1">
+              <pose>0.0 0.0 4.192434145420463 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.23931290035777272</radius>
+                  <length>0.6091570980525459</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_2">
+              <pose>0.0 0.0 4.801591243473009 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.01817566331831185</radius>
+                  <length>0.6091570980525459</length>
+                </cylinder>
+              </geometry>
+            </collision>
+          </link>
+        </model>
+        <model name="tree_05">
+          <static>true</static>
+          <pose>-34 11 0 0 0 1.88</pose>
+          <link name="body">
+            <collision name="trunk_collision">
+              <pose>0.0 0.0 0.6855385414313581 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.26928343757219275</radius>
+                  <length>1.3710770828627161</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <visual name="trunk">
+              <pose>0.0 0.0 0.6855385414313581 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.26928343757219275</radius>
+                  <length>1.3710770828627161</length>
+                </cylinder>
+              </geometry>
+              <material>
+                <ambient>0.30 0.17 0.08 1</ambient>
+                <diffuse>0.30 0.17 0.08 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <visual name="canopy">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/canopy.obj</uri>
+                  <scale>1.122014 1.122014 0.830956</scale>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>0.18 0.42 0.14 1</ambient>
+                <diffuse>0.18 0.42 0.14 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <collision name="canopy_0_0">
+              <pose>0.0 0.0 1.2325844482301185 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.9574522224789077</radius>
+                  <length>0.5539705385303904</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_1">
+              <pose>0.0 0.0 1.7865549867605088 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.48994625447162854</radius>
+                  <length>0.5539705385303904</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_2">
+              <pose>0.0 0.0 2.340525525290899 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.022440286464349396</radius>
+                  <length>0.5539705385303904</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_0">
+              <pose>0.0 0.0 2.0496909925624442 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.770449835275996</radius>
+                  <length>0.5262720116038708</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_1">
+              <pose>0.0 0.0 2.575963004166315 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.3964450608701727</radius>
+                  <length>0.5262720116038708</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_2">
+              <pose>0.0 0.0 3.102235015770186 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.022440286464349396</radius>
+                  <length>0.5262720116038708</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_0">
+              <pose>0.0 0.0 2.7698526926519516 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.5684872570968514</radius>
+                  <length>0.47087495775083177</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_1">
+              <pose>0.0 0.0 3.2407276504027833 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2954637717806004</radius>
+                  <length>0.47087495775083177</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_2">
+              <pose>0.0 0.0 3.7116026081536155 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.022440286464349396</radius>
+                  <length>0.47087495775083177</length>
+                </cylinder>
+              </geometry>
+            </collision>
+          </link>
+        </model>
+        <model name="tree_06">
+          <static>true</static>
+          <pose>-28 19 0 0 0 2.3499999999999996</pose>
+          <link name="body">
+            <collision name="trunk_collision">
+              <pose>0.0 0.0 0.7536688991306427 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.23835548711570362</radius>
+                  <length>1.5073377982612854</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <visual name="trunk">
+              <pose>0.0 0.0 0.7536688991306427 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.23835548711570362</radius>
+                  <length>1.5073377982612854</length>
+                </cylinder>
+              </geometry>
+              <material>
+                <ambient>0.30 0.17 0.08 1</ambient>
+                <diffuse>0.30 0.17 0.08 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <visual name="canopy">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/canopy.obj</uri>
+                  <scale>0.993148 0.993148 0.913538</scale>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>0.10 0.30 0.15 1</ambient>
+                <diffuse>0.10 0.30 0.15 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <collision name="canopy_0_0">
+              <pose>0.0 0.0 1.3550814550025696 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.8474861764113908</radius>
+                  <length>0.6090253730348628</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_1">
+              <pose>0.0 0.0 1.9641068280374325 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.4336745668355164</radius>
+                  <length>0.6090253730348628</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_2">
+              <pose>0.0 0.0 2.5731322010722955 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.019862957259641968</radius>
+                  <length>0.6090253730348628</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_0">
+              <pose>0.0 0.0 2.253393880228993 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.681961532581041</radius>
+                  <length>0.5785741043831197</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_1">
+              <pose>0.0 0.0 2.831967984612112 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.3509122449203415</radius>
+                  <length>0.5785741043831197</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_2">
+              <pose>0.0 0.0 3.410542088995232 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.019862957259641968</radius>
+                  <length>0.5785741043831197</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_0">
+              <pose>0.0 0.0 3.045126865174314 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.5031949172442632</radius>
+                  <length>0.5176715670796335</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_1">
+              <pose>0.0 0.0 3.5627984322539477 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.26152893725195264</radius>
+                  <length>0.5176715670796335</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_2">
+              <pose>0.0 0.0 4.080469999333581 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.019862957259641968</radius>
+                  <length>0.5176715670796335</length>
+                </cylinder>
+              </geometry>
+            </collision>
+          </link>
+        </model>
+        <model name="tree_07">
+          <static>true</static>
+          <pose>-23 29 0 0 0 2.82</pose>
+          <link name="body">
+            <collision name="trunk_collision">
+              <pose>0.0 0.0 0.8811441723915646 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2469973022458569</radius>
+                  <length>1.7622883447831292</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <visual name="trunk">
+              <pose>0.0 0.0 0.8811441723915646 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2469973022458569</radius>
+                  <length>1.7622883447831292</length>
+                </cylinder>
+              </geometry>
+              <material>
+                <ambient>0.30 0.17 0.08 1</ambient>
+                <diffuse>0.30 0.17 0.08 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <visual name="canopy">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/canopy.obj</uri>
+                  <scale>1.029155 1.029155 1.068054</scale>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>0.13 0.35 0.12 1</ambient>
+                <diffuse>0.13 0.35 0.12 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <collision name="canopy_0_0">
+              <pose>0.0 0.0 1.5842794210676616 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.8782126302074914</radius>
+                  <length>0.7120356948618705</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_1">
+              <pose>0.0 0.0 2.296315115929532 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.44939786936398973</radius>
+                  <length>0.7120356948618705</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_2">
+              <pose>0.0 0.0 3.0083508107914025 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.020583108520488076</radius>
+                  <length>0.7120356948618705</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_0">
+              <pose>0.0 0.0 2.6345320709889206 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.7066867258700907</radius>
+                  <length>0.676433910118777</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_1">
+              <pose>0.0 0.0 3.3109659811076972 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.3636349171952894</radius>
+                  <length>0.676433910118777</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_2">
+              <pose>0.0 0.0 3.9873998912264748 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.020583108520488076</radius>
+                  <length>0.676433910118777</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_0">
+              <pose>0.0 0.0 3.560178474309352 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.521438749185698</radius>
+                  <length>0.6052303406325898</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_1">
+              <pose>0.0 0.0 4.165408814941942 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.271010928853093</radius>
+                  <length>0.6052303406325898</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_2">
+              <pose>0.0 0.0 4.770639155574532 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.020583108520488076</radius>
+                  <length>0.6052303406325898</length>
+                </cylinder>
+              </geometry>
+            </collision>
+          </link>
+        </model>
+        <model name="tree_08">
+          <static>true</static>
+          <pose>-12 32 0 0 0 3.29</pose>
+          <link name="body">
+            <collision name="trunk_collision">
+              <pose>0.0 0.0 0.7000521648449379 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.1913714264230745</radius>
+                  <length>1.4001043296898759</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <visual name="trunk">
+              <pose>0.0 0.0 0.7000521648449379 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.1913714264230745</radius>
+                  <length>1.4001043296898759</length>
+                </cylinder>
+              </geometry>
+              <material>
+                <ambient>0.30 0.17 0.08 1</ambient>
+                <diffuse>0.30 0.17 0.08 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <visual name="canopy">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/canopy.obj</uri>
+                  <scale>0.797381 0.797381 0.848548</scale>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>0.18 0.42 0.14 1</ambient>
+                <diffuse>0.18 0.42 0.14 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <collision name="canopy_0_0">
+              <pose>0.0 0.0 1.2586796499232216 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.6804317383931539</radius>
+                  <length>0.5656987190666165</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_1">
+              <pose>0.0 0.0 1.824378368989838 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.34818967863087175</radius>
+                  <length>0.5656987190666165</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_2">
+              <pose>0.0 0.0 2.3900770880564544 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.01594761886858954</radius>
+                  <length>0.5656987190666165</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_0">
+              <pose>0.0 0.0 2.093085260546481 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.547534914488241</radius>
+                  <length>0.5374137831132857</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_1">
+              <pose>0.0 0.0 2.6304990436597664 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.28174126667841526</radius>
+                  <length>0.5374137831132857</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_2">
+              <pose>0.0 0.0 3.1679128267730525 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.01594761886858954</radius>
+                  <length>0.5374137831132857</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_0">
+              <pose>0.0 0.0 2.8284935953330823 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.4040063446709351</radius>
+                  <length>0.480843911206624</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_1">
+              <pose>0.0 0.0 3.3093375065397064 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.20997698176976232</radius>
+                  <length>0.480843911206624</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_2">
+              <pose>0.0 0.0 3.790181417746331 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.01594761886858954</radius>
+                  <length>0.480843911206624</length>
+                </cylinder>
+              </geometry>
+            </collision>
+          </link>
+        </model>
+        <model name="tree_09">
+          <static>true</static>
+          <pose>-3 28 0 0 0 3.76</pose>
+          <link name="body">
+            <collision name="trunk_collision">
+              <pose>0.0 0.0 0.96460781076548 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.23538548612586116</radius>
+                  <length>1.92921562153096</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <visual name="trunk">
+              <pose>0.0 0.0 0.96460781076548 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.23538548612586116</radius>
+                  <length>1.92921562153096</length>
+                </cylinder>
+              </geometry>
+              <material>
+                <ambient>0.30 0.17 0.08 1</ambient>
+                <diffuse>0.30 0.17 0.08 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <visual name="canopy">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/canopy.obj</uri>
+                  <scale>0.980773 0.980773 1.169222</scale>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>0.10 0.30 0.15 1</ambient>
+                <diffuse>0.10 0.30 0.15 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <collision name="canopy_0_0">
+              <pose>0.0 0.0 1.7343453567298528 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.836926172891951</radius>
+                  <length>0.7794810592044282</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_1">
+              <pose>0.0 0.0 2.513826415934281 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.42827081503455305</radius>
+                  <length>0.7794810592044282</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_2">
+              <pose>0.0 0.0 3.2933074751387093 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.0196154571771551</radius>
+                  <length>0.7794810592044282</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_0">
+              <pose>0.0 0.0 2.8840799190563846 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.6734640297489918</radius>
+                  <length>0.7405070062442068</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_1">
+              <pose>0.0 0.0 3.624586925300591 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.3465397434630734</radius>
+                  <length>0.7405070062442068</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_2">
+              <pose>0.0 0.0 4.3650939315447985 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.0196154571771551</radius>
+                  <length>0.7405070062442068</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_0">
+              <pose>0.0 0.0 3.897405296022141 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.49692491515459586</radius>
+                  <length>0.662558900323764</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_1">
+              <pose>0.0 0.0 4.559964196345906 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2582701861658755</radius>
+                  <length>0.662558900323764</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_2">
+              <pose>0.0 0.0 5.222523096669669 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.0196154571771551</radius>
+                  <length>0.662558900323764</length>
+                </cylinder>
+              </geometry>
+            </collision>
+          </link>
+        </model>
+        <model name="tree_10">
+          <static>true</static>
+          <pose>8 33 0 0 0 4.2299999999999995</pose>
+          <link name="body">
+            <collision name="trunk_collision">
+              <pose>0.0 0.0 0.9522749648205182 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2599474337350547</radius>
+                  <length>1.9045499296410364</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <visual name="trunk">
+              <pose>0.0 0.0 0.9522749648205182 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2599474337350547</radius>
+                  <length>1.9045499296410364</length>
+                </cylinder>
+              </geometry>
+              <material>
+                <ambient>0.30 0.17 0.08 1</ambient>
+                <diffuse>0.30 0.17 0.08 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <visual name="canopy">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/canopy.obj</uri>
+                  <scale>1.083114 1.083114 1.154273</scale>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>0.13 0.35 0.12 1</ambient>
+                <diffuse>0.13 0.35 0.12 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <collision name="canopy_0_0">
+              <pose>0.0 0.0 1.7121711488692144 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.9242575421690835</radius>
+                  <length>0.7695151230872874</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_1">
+              <pose>0.0 0.0 2.481686271956502 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.4729599141568357</radius>
+                  <length>0.7695151230872874</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_2">
+              <pose>0.0 0.0 3.2512013950437892 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.02166228614458789</radius>
+                  <length>0.7695151230872874</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_0">
+              <pose>0.0 0.0 2.847205955422964 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.7437384909641843</radius>
+                  <length>0.731039366932923</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_1">
+              <pose>0.0 0.0 3.5782453223558863 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.3827003885543861</radius>
+                  <length>0.731039366932923</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_2">
+              <pose>0.0 0.0 4.30928468928881 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.02166228614458789</radius>
+                  <length>0.731039366932923</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_0">
+              <pose>0.0 0.0 3.8475756154364373 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.5487779156628932</radius>
+                  <length>0.6540878546241944</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_1">
+              <pose>0.0 0.0 4.501663470060632 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.28522010090374056</radius>
+                  <length>0.6540878546241944</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_2">
+              <pose>0.0 0.0 5.155751324684826 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.02166228614458789</radius>
+                  <length>0.6540878546241944</length>
+                </cylinder>
+              </geometry>
+            </collision>
+          </link>
+        </model>
+        <model name="tree_11">
+          <static>true</static>
+          <pose>18 28 0 0 0 4.699999999999999</pose>
+          <link name="body">
+            <collision name="trunk_collision">
+              <pose>0.0 0.0 0.7843573107040129 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.19969941666528854</radius>
+                  <length>1.5687146214080259</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <visual name="trunk">
+              <pose>0.0 0.0 0.7843573107040129 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.19969941666528854</radius>
+                  <length>1.5687146214080259</length>
+                </cylinder>
+              </geometry>
+              <material>
+                <ambient>0.30 0.17 0.08 1</ambient>
+                <diffuse>0.30 0.17 0.08 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <visual name="canopy">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/canopy.obj</uri>
+                  <scale>0.832081 0.832081 0.950736</scale>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>0.18 0.42 0.14 1</ambient>
+                <diffuse>0.18 0.42 0.14 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <collision name="canopy_0_0">
+              <pose>0.0 0.0 1.4102585990435788 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.7100423703654706</radius>
+                  <length>0.6338240894577882</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_1">
+              <pose>0.0 0.0 2.044082688501367 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.36334199421045565</radius>
+                  <length>0.6338240894577882</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_2">
+              <pose>0.0 0.0 2.6779067779591554 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.01664161805544071</radius>
+                  <length>0.6338240894577882</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_0">
+              <pose>0.0 0.0 2.345149130993817 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.5713622199034646</radius>
+                  <length>0.6021328849848988</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_1">
+              <pose>0.0 0.0 2.947282015978715 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2940019189794526</radius>
+                  <length>0.6021328849848988</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_2">
+              <pose>0.0 0.0 3.5494149009636144 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.01664161805544071</radius>
+                  <length>0.6021328849848988</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_0">
+              <pose>0.0 0.0 3.1691204472889414 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.4215876574044981</radius>
+                  <length>0.5387504760391201</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_1">
+              <pose>0.0 0.0 3.7078709233280613 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2191146377299694</radius>
+                  <length>0.5387504760391201</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_2">
+              <pose>0.0 0.0 4.246621399367182 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.01664161805544071</radius>
+                  <length>0.5387504760391201</length>
+                </cylinder>
+              </geometry>
+            </collision>
+          </link>
+        </model>
+        <model name="tree_12">
+          <static>true</static>
+          <pose>29 22 0 0 0 5.17</pose>
+          <link name="body">
+            <collision name="trunk_collision">
+              <pose>0.0 0.0 0.7900046690915816 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.23981494636756853</radius>
+                  <length>1.5800093381831632</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <visual name="trunk">
+              <pose>0.0 0.0 0.7900046690915816 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.23981494636756853</radius>
+                  <length>1.5800093381831632</length>
+                </cylinder>
+              </geometry>
+              <material>
+                <ambient>0.30 0.17 0.08 1</ambient>
+                <diffuse>0.30 0.17 0.08 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <visual name="canopy">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/canopy.obj</uri>
+                  <scale>0.999229 0.999229 0.957581</scale>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>0.10 0.30 0.15 1</ambient>
+                <diffuse>0.10 0.30 0.15 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <collision name="canopy_0_0">
+              <pose>0.0 0.0 1.4204124353363792 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.8526753648624661</radius>
+                  <length>0.6383876113871367</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_1">
+              <pose>0.0 0.0 2.058800046723516 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.43632997186321504</radius>
+                  <length>0.6383876113871367</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_2">
+              <pose>0.0 0.0 2.6971876581106526 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.019984578863964046</radius>
+                  <length>0.6383876113871367</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_0">
+              <pose>0.0 0.0 2.362034162132406 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.6861372076627656</radius>
+                  <length>0.6064682308177799</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_1">
+              <pose>0.0 0.0 2.9685023929501853 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.3530608932633648</radius>
+                  <length>0.6064682308177799</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_2">
+              <pose>0.0 0.0 3.5749706237679657 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.019984578863964046</radius>
+                  <length>0.6064682308177799</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_0">
+              <pose>0.0 0.0 3.191938056935683 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.5062759978870892</radius>
+                  <length>0.5426294696790662</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_1">
+              <pose>0.0 0.0 3.7345675266147498 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2631302883755266</radius>
+                  <length>0.5426294696790662</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_2">
+              <pose>0.0 0.0 4.277196996293816 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.019984578863964046</radius>
+                  <length>0.5426294696790662</length>
+                </cylinder>
+              </geometry>
+            </collision>
+          </link>
+        </model>
+        <model name="tree_13">
+          <static>true</static>
+          <pose>34 12 0 0 0 5.64</pose>
+          <link name="body">
+            <collision name="trunk_collision">
+              <pose>0.0 0.0 0.9871098550172577 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2082364500997451</radius>
+                  <length>1.9742197100345154</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <visual name="trunk">
+              <pose>0.0 0.0 0.9871098550172577 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2082364500997451</radius>
+                  <length>1.9742197100345154</length>
+                </cylinder>
+              </geometry>
+              <material>
+                <ambient>0.30 0.17 0.08 1</ambient>
+                <diffuse>0.30 0.17 0.08 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <visual name="canopy">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/canopy.obj</uri>
+                  <scale>0.867652 0.867652 1.196497</scale>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>0.13 0.35 0.12 1</ambient>
+                <diffuse>0.13 0.35 0.12 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <collision name="canopy_0_0">
+              <pose>0.0 0.0 1.7748035777077966 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.7403962670213161</radius>
+                  <length>0.7976645293068749</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_1">
+              <pose>0.0 0.0 2.5724681070146715 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.3788746522648141</radius>
+                  <length>0.7976645293068749</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_2">
+              <pose>0.0 0.0 3.3701326363215465 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.017353037508312092</radius>
+                  <length>0.7976645293068749</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_0">
+              <pose>0.0 0.0 2.9513587584354375 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.5957876211187153</radius>
+                  <length>0.7577813028415311</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_1">
+              <pose>0.0 0.0 3.709140061276968 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.3065703293135137</radius>
+                  <length>0.7577813028415311</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_2">
+              <pose>0.0 0.0 4.4669213641185 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.017353037508312092</radius>
+                  <length>0.7577813028415311</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_0">
+              <pose>0.0 0.0 3.988322646534374 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.43961028354390635</radius>
+                  <length>0.6780148499108437</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_1">
+              <pose>0.0 0.0 4.666337496445218 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.22848166052610924</radius>
+                  <length>0.6780148499108437</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_2">
+              <pose>0.0 0.0 5.344352346356062 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.017353037508312092</radius>
+                  <length>0.6780148499108437</length>
+                </cylinder>
+              </geometry>
+            </collision>
+          </link>
+        </model>
+        <model name="tree_14">
+          <static>true</static>
+          <pose>29 4 0 0 0 6.109999999999999</pose>
+          <link name="body">
+            <collision name="trunk_collision">
+              <pose>0.0 0.0 0.8011953017229191 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2451302667733641</radius>
+                  <length>1.6023906034458382</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <visual name="trunk">
+              <pose>0.0 0.0 0.8011953017229191 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2451302667733641</radius>
+                  <length>1.6023906034458382</length>
+                </cylinder>
+              </geometry>
+              <material>
+                <ambient>0.30 0.17 0.08 1</ambient>
+                <diffuse>0.30 0.17 0.08 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <visual name="canopy">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/canopy.obj</uri>
+                  <scale>1.021376 1.021376 0.971146</scale>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>0.18 0.42 0.14 1</ambient>
+                <diffuse>0.18 0.42 0.14 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <collision name="canopy_0_0">
+              <pose>0.0 0.0 1.4405329667341373 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.8715742818608504</radius>
+                  <length>0.6474305468468033</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_1">
+              <pose>0.0 0.0 2.0879635135809407 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.44600090204598203</radius>
+                  <length>0.6474305468468033</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_2">
+              <pose>0.0 0.0 2.735394060427744 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.020427522231113677</radius>
+                  <length>0.6474305468468033</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_0">
+              <pose>0.0 0.0 2.3954930233331724 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.701344929934903</radius>
+                  <length>0.6150590195044632</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_1">
+              <pose>0.0 0.0 3.0105520428376353 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.36088622608300835</radius>
+                  <length>0.6150590195044632</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_2">
+              <pose>0.0 0.0 3.6256110623420987 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.020427522231113677</radius>
+                  <length>0.6150590195044632</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_0">
+              <pose>0.0 0.0 3.2371527342340163 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.5174972298548799</radius>
+                  <length>0.5503159648197828</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_1">
+              <pose>0.0 0.0 3.7874686990537993 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2689623760429968</radius>
+                  <length>0.5503159648197828</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_2">
+              <pose>0.0 0.0 4.337784663873583 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.020427522231113677</radius>
+                  <length>0.5503159648197828</length>
+                </cylinder>
+              </geometry>
+            </collision>
+          </link>
+        </model>
+        <model name="tree_15">
+          <static>true</static>
+          <pose>34 -6 0 0 0 6.58</pose>
+          <link name="body">
+            <collision name="trunk_collision">
+              <pose>0.0 0.0 0.9081801017913385 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.23061558512269564</radius>
+                  <length>1.816360203582677</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <visual name="trunk">
+              <pose>0.0 0.0 0.9081801017913385 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.23061558512269564</radius>
+                  <length>1.816360203582677</length>
+                </cylinder>
+              </geometry>
+              <material>
+                <ambient>0.30 0.17 0.08 1</ambient>
+                <diffuse>0.30 0.17 0.08 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <visual name="canopy">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/canopy.obj</uri>
+                  <scale>0.960898 0.960898 1.100824</scale>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>0.10 0.30 0.15 1</ambient>
+                <diffuse>0.10 0.30 0.15 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <collision name="canopy_0_0">
+              <pose>0.0 0.0 1.632889475948063 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.8199665248806958</radius>
+                  <length>0.7338829105384553</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_1">
+              <pose>0.0 0.0 2.3667723864865184 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.41959224515379356</radius>
+                  <length>0.7338829105384553</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_2">
+              <pose>0.0 0.0 3.1006552970249737 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.019217965426891304</radius>
+                  <length>0.7338829105384553</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_0">
+              <pose>0.0 0.0 2.715366768992285 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.6598168129899349</radius>
+                  <length>0.6971887650115326</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_1">
+              <pose>0.0 0.0 3.412555534003817 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.33951738920841307</radius>
+                  <length>0.6971887650115326</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_2">
+              <pose>0.0 0.0 4.10974429901535 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.019217965426891304</radius>
+                  <length>0.6971887650115326</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_0">
+              <pose>0.0 0.0 3.6694145526922766 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.48685512414791304</radius>
+                  <length>0.623800473957687</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_1">
+              <pose>0.0 0.0 4.293215026649964 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2530365447874022</radius>
+                  <length>0.623800473957687</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_2">
+              <pose>0.0 0.0 4.9170155006076515 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.019217965426891304</radius>
+                  <length>0.623800473957687</length>
+                </cylinder>
+              </geometry>
+            </collision>
+          </link>
+        </model>
+        <model name="tree_16">
+          <static>true</static>
+          <pose>28 -15 0 0 0 7.05</pose>
+          <link name="body">
+            <collision name="trunk_collision">
+              <pose>0.0 0.0 0.9365375283730648 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.25644767902116533</radius>
+                  <length>1.8730750567461296</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <visual name="trunk">
+              <pose>0.0 0.0 0.9365375283730648 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.25644767902116533</radius>
+                  <length>1.8730750567461296</length>
+                </cylinder>
+              </geometry>
+              <material>
+                <ambient>0.30 0.17 0.08 1</ambient>
+                <diffuse>0.30 0.17 0.08 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <visual name="canopy">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/canopy.obj</uri>
+                  <scale>1.068532 1.068532 1.135197</scale>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>0.13 0.35 0.12 1</ambient>
+                <diffuse>0.13 0.35 0.12 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <collision name="canopy_0_0">
+              <pose>0.0 0.0 1.6838755560647023 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.9118139698530325</radius>
+                  <length>0.756798002725709</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_1">
+              <pose>0.0 0.0 2.4406735587904116 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.4665923048857315</radius>
+                  <length>0.756798002725709</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_2">
+              <pose>0.0 0.0 3.1974715615161204 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.021370639918430447</radius>
+                  <length>0.756798002725709</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_0">
+              <pose>0.0 0.0 2.8001526100851235 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.733725303866112</radius>
+                  <length>0.7189581025894235</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_1">
+              <pose>0.0 0.0 3.5191107126745464 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.37754797189227124</radius>
+                  <length>0.7189581025894235</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_2">
+              <pose>0.0 0.0 4.23806881526397 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.021370639918430447</radius>
+                  <length>0.7189581025894235</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_0">
+              <pose>0.0 0.0 3.7839900136285447 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.541389544600238</radius>
+                  <length>0.6432783023168527</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_1">
+              <pose>0.0 0.0 4.427268315945398 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.28138009225933425</radius>
+                  <length>0.6432783023168527</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_2">
+              <pose>0.0 0.0 5.0705466182622505 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.021370639918430447</radius>
+                  <length>0.6432783023168527</length>
+                </cylinder>
+              </geometry>
+            </collision>
+          </link>
+        </model>
+        <model name="tree_17">
+          <static>true</static>
+          <pose>24 -28 0 0 0 7.52</pose>
+          <link name="body">
+            <collision name="trunk_collision">
+              <pose>0.0 0.0 1.003269280331821 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2177033526333383</radius>
+                  <length>2.006538560663642</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <visual name="trunk">
+              <pose>0.0 0.0 1.003269280331821 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2177033526333383</radius>
+                  <length>2.006538560663642</length>
+                </cylinder>
+              </geometry>
+              <material>
+                <ambient>0.30 0.17 0.08 1</ambient>
+                <diffuse>0.30 0.17 0.08 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <visual name="canopy">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/canopy.obj</uri>
+                  <scale>0.907097 0.907097 1.216084</scale>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>0.18 0.42 0.14 1</ambient>
+                <diffuse>0.18 0.42 0.14 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <collision name="canopy_0_0">
+              <pose>0.0 0.0 1.8038578979703446 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.7740563649185362</radius>
+                  <length>0.8107226507731886</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_1">
+              <pose>0.0 0.0 2.6145805487435334 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.3960991554856572</radius>
+                  <length>0.8107226507731886</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_2">
+              <pose>0.0 0.0 3.425303199516722 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.01814194605277819</radius>
+                  <length>0.8107226507731886</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_0">
+              <pose>0.0 0.0 2.9996738078607983 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.6228734811453847</radius>
+                  <length>0.7701865182345292</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_1">
+              <pose>0.0 0.0 3.769860326095327 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.3205077135990814</radius>
+                  <length>0.7701865182345292</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_2">
+              <pose>0.0 0.0 4.540046844329857 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.01814194605277819</radius>
+                  <length>0.7701865182345292</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_0">
+              <pose>0.0 0.0 4.053613253865943 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.4595959666703809</radius>
+                  <length>0.6891142531572104</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_1">
+              <pose>0.0 0.0 4.742727507023154 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.23886895636157954</radius>
+                  <length>0.6891142531572104</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_2">
+              <pose>0.0 0.0 5.431841760180364 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.01814194605277819</radius>
+                  <length>0.6891142531572104</length>
+                </cylinder>
+              </geometry>
+            </collision>
+          </link>
+        </model>
+        <model name="tree_18">
+          <static>true</static>
+          <pose>13 -33 0 0 0 7.989999999999999</pose>
+          <link name="body">
+            <collision name="trunk_collision">
+              <pose>0.0 0.0 0.7559952014881538 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.25678920296041885</radius>
+                  <length>1.5119904029763076</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <visual name="trunk">
+              <pose>0.0 0.0 0.7559952014881538 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.25678920296041885</radius>
+                  <length>1.5119904029763076</length>
+                </cylinder>
+              </geometry>
+              <material>
+                <ambient>0.30 0.17 0.08 1</ambient>
+                <diffuse>0.30 0.17 0.08 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <visual name="canopy">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/canopy.obj</uri>
+                  <scale>1.069955 1.069955 0.916358</scale>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>0.10 0.30 0.15 1</ambient>
+                <diffuse>0.10 0.30 0.15 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <collision name="canopy_0_0">
+              <pose>0.0 0.0 1.3592640996453673 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.9130282771926005</radius>
+                  <length>0.6109052133237607</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_1">
+              <pose>0.0 0.0 1.9701693129691282 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.467213688719651</radius>
+                  <length>0.6109052133237607</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_2">
+              <pose>0.0 0.0 2.5810745262928885 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.02139910024670157</radius>
+                  <length>0.6109052133237607</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_0">
+              <pose>0.0 0.0 2.2603492892979147 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.7347024418034207</radius>
+                  <length>0.5803599526575727</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_1">
+              <pose>0.0 0.0 2.8407092419554867 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.3780507710250611</radius>
+                  <length>0.5803599526575727</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_2">
+              <pose>0.0 0.0 3.42106919461306 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.02139910024670157</radius>
+                  <length>0.5803599526575727</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_0">
+              <pose>0.0 0.0 3.054526066618803 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.5421105395831065</radius>
+                  <length>0.5192694313251965</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_1">
+              <pose>0.0 0.0 3.573795497944 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.28175481991490403</radius>
+                  <length>0.5192694313251965</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_2">
+              <pose>0.0 0.0 4.093064929269197 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.02139910024670157</radius>
+                  <length>0.5192694313251965</length>
+                </cylinder>
+              </geometry>
+            </collision>
+          </link>
+        </model>
+        <model name="tree_19">
+          <static>true</static>
+          <pose>1 -29 0 0 0 8.459999999999999</pose>
+          <link name="body">
+            <collision name="trunk_collision">
+              <pose>0.0 0.0 0.812583713845011 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.202883950102162</radius>
+                  <length>1.625167427690022</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <visual name="trunk">
+              <pose>0.0 0.0 0.812583713845011 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.202883950102162</radius>
+                  <length>1.625167427690022</length>
+                </cylinder>
+              </geometry>
+              <material>
+                <ambient>0.30 0.17 0.08 1</ambient>
+                <diffuse>0.30 0.17 0.08 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <visual name="canopy">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/canopy.obj</uri>
+                  <scale>0.845350 0.845350 0.984950</scale>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>0.13 0.35 0.12 1</ambient>
+                <diffuse>0.13 0.35 0.12 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <collision name="canopy_0_0">
+              <pose>0.0 0.0 1.461009101660727 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.7213651559187985</radius>
+                  <length>0.6566333041171807</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_1">
+              <pose>0.0 0.0 2.1176424057779077 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.36913607588032266</radius>
+                  <length>0.6566333041171807</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_2">
+              <pose>0.0 0.0 2.7742757098950883 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.016906995841846836</radius>
+                  <length>0.6566333041171807</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_0">
+              <pose>0.0 0.0 2.429543225233569 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.5804735239034081</radius>
+                  <length>0.6238016389113217</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_1">
+              <pose>0.0 0.0 3.05334486414489 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2986902598726275</radius>
+                  <length>0.6238016389113217</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_2">
+              <pose>0.0 0.0 3.6771465030562123 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.016906995841846836</radius>
+                  <length>0.6238016389113217</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_0">
+              <pose>0.0 0.0 3.2831665205859033 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.4283105613267865</radius>
+                  <length>0.5581383084996036</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_1">
+              <pose>0.0 0.0 3.841304829085507 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.22260877858431669</radius>
+                  <length>0.5581383084996036</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_2">
+              <pose>0.0 0.0 4.399443137585111 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.016906995841846836</radius>
+                  <length>0.5581383084996036</length>
+                </cylinder>
+              </geometry>
+            </collision>
+          </link>
+        </model>
+        <model name="tree_20">
+          <static>true</static>
+          <pose>-11 -34 0 0 0 8.93</pose>
+          <link name="body">
+            <collision name="trunk_collision">
+              <pose>0.0 0.0 0.9713249193721556 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.21096533183110622</radius>
+                  <length>1.9426498387443112</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <visual name="trunk">
+              <pose>0.0 0.0 0.9713249193721556 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.21096533183110622</radius>
+                  <length>1.9426498387443112</length>
+                </cylinder>
+              </geometry>
+              <material>
+                <ambient>0.30 0.17 0.08 1</ambient>
+                <diffuse>0.30 0.17 0.08 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <visual name="canopy">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/canopy.obj</uri>
+                  <scale>0.879022 0.879022 1.177364</scale>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>0.18 0.42 0.14 1</ambient>
+                <diffuse>0.18 0.42 0.14 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <collision name="canopy_0_0">
+              <pose>0.0 0.0 1.7464225823054917 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.7500989576217112</radius>
+                  <length>0.7849090257552773</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_1">
+              <pose>0.0 0.0 2.531331608060769 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.38383970097048503</radius>
+                  <length>0.7849090257552773</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_2">
+              <pose>0.0 0.0 3.3162406338160464 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.017580444319258853</radius>
+                  <length>0.7849090257552773</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_0">
+              <pose>0.0 0.0 2.904163395294526 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.6035952549612207</radius>
+                  <length>0.7456635744675134</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_1">
+              <pose>0.0 0.0 3.649826969762039 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.3105878496402398</radius>
+                  <length>0.7456635744675134</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_2">
+              <pose>0.0 0.0 4.395490544229553 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.017580444319258853</radius>
+                  <length>0.7456635744675134</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_0">
+              <pose>0.0 0.0 3.924545128776386 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.44537125608789097</radius>
+                  <length>0.6671726718919857</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_1">
+              <pose>0.0 0.0 4.5917178006683725 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.23147585020357492</radius>
+                  <length>0.6671726718919857</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_2">
+              <pose>0.0 0.0 5.258890472560358 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.017580444319258853</radius>
+                  <length>0.6671726718919857</length>
+                </cylinder>
+              </geometry>
+            </collision>
+          </link>
+        </model>
+        <model name="tree_21">
+          <static>true</static>
+          <pose>-21 -28 0 0 0 9.399999999999999</pose>
+          <link name="body">
+            <collision name="trunk_collision">
+              <pose>0.0 0.0 0.9501697585301543 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.18804931127310012</radius>
+                  <length>1.9003395170603086</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <visual name="trunk">
+              <pose>0.0 0.0 0.9501697585301543 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.18804931127310012</radius>
+                  <length>1.9003395170603086</length>
+                </cylinder>
+              </geometry>
+              <material>
+                <ambient>0.30 0.17 0.08 1</ambient>
+                <diffuse>0.30 0.17 0.08 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <visual name="canopy">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/canopy.obj</uri>
+                  <scale>0.783539 0.783539 1.151721</scale>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>0.10 0.30 0.15 1</ambient>
+                <diffuse>0.10 0.30 0.15 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <collision name="canopy_0_0">
+              <pose>0.0 0.0 1.70838603048856 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.6686197734154672</radius>
+                  <length>0.7678139462869933</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_1">
+              <pose>0.0 0.0 2.4761999767755536 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.34214527467744615</radius>
+                  <length>0.7678139462869933</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_2">
+              <pose>0.0 0.0 3.2440139230625467 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.01567077593942501</radius>
+                  <length>0.7678139462869933</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_0">
+              <pose>0.0 0.0 2.8409116012618756 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.5380299739202588</radius>
+                  <length>0.7294232489726437</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_1">
+              <pose>0.0 0.0 3.5703348502345187 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2768503749298419</radius>
+                  <length>0.7294232489726437</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_2">
+              <pose>0.0 0.0 4.299758099207163 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.01567077593942501</radius>
+                  <length>0.7294232489726437</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_0">
+              <pose>0.0 0.0 3.8390697314349667 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.3969929904654336</radius>
+                  <length>0.6526418543439444</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_1">
+              <pose>0.0 0.0 4.491711585778911 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.20633188320242932</radius>
+                  <length>0.6526418543439444</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_2">
+              <pose>0.0 0.0 5.144353440122855 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.01567077593942501</radius>
+                  <length>0.6526418543439444</length>
+                </cylinder>
+              </geometry>
+            </collision>
+          </link>
+        </model>
+        <model name="tree_22">
+          <static>true</static>
+          <pose>-33 -32 0 0 0 9.87</pose>
+          <link name="body">
+            <collision name="trunk_collision">
+              <pose>0.0 0.0 0.9479973041535548 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2019627287824241</radius>
+                  <length>1.8959946083071095</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <visual name="trunk">
+              <pose>0.0 0.0 0.9479973041535548 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2019627287824241</radius>
+                  <length>1.8959946083071095</length>
+                </cylinder>
+              </geometry>
+              <material>
+                <ambient>0.30 0.17 0.08 1</ambient>
+                <diffuse>0.30 0.17 0.08 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <visual name="canopy">
+              <geometry>
+                <mesh>
+                  <uri>/workspace/swarm_field/meshes/canopy.obj</uri>
+                  <scale>0.841511 0.841511 1.149088</scale>
+                </mesh>
+              </geometry>
+              <material>
+                <ambient>0.13 0.35 0.12 1</ambient>
+                <diffuse>0.13 0.35 0.12 1</diffuse>
+                <specular>0.05 0.05 0.05 1</specular>
+              </material>
+            </visual>
+            <collision name="canopy_0_0">
+              <pose>0.0 0.0 1.7044800014074013 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.7180897023375081</radius>
+                  <length>0.7660584275988321</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_1">
+              <pose>0.0 0.0 2.4705384290062335 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.36745996486802174</radius>
+                  <length>0.7660584275988321</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_0_2">
+              <pose>0.0 0.0 3.2365968566050656 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.016830227398535343</radius>
+                  <length>0.7660584275988321</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_0">
+              <pose>0.0 0.0 2.834416182115679 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.5778378073497135</radius>
+                  <length>0.7277555062188905</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_1">
+              <pose>0.0 0.0 3.562171688334569 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.2973340173741244</radius>
+                  <length>0.7277555062188905</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_1_2">
+              <pose>0.0 0.0 4.28992719455346 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.016830227398535343</radius>
+                  <length>0.7277555062188905</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_0">
+              <pose>0.0 0.0 3.8302921379941606 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.4263657607628954</radius>
+                  <length>0.6511496634590074</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_1">
+              <pose>0.0 0.0 4.481441801453168 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.22159799408071537</radius>
+                  <length>0.6511496634590074</length>
+                </cylinder>
+              </geometry>
+            </collision>
+            <collision name="canopy_2_2">
+              <pose>0.0 0.0 5.132591464912176 0 0 0</pose>
+              <geometry>
+                <cylinder>
+                  <radius>0.016830227398535343</radius>
+                  <length>0.6511496634590074</length>
+                </cylinder>
+              </geometry>
+            </collision>
+          </link>
+        </model>
+      </model>
+    </model>
+  </world>
+</sdf>

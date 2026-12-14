@@ -1,0 +1,22 @@
+services:
+  gazebo:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        PX4_REF: v1.16.0
+    image: swarm-gazebo-px4:step2
+    platform: linux/amd64
+    container_name: swarm-gazebo
+    working_dir: /workspace
+    environment:
+      DISPLAY: ':0'
+      QT_QPA_PLATFORM: xcb
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GZ_PARTITION: swarm_local
+    volumes:
+      - ./worlds:/workspace/worlds:ro
+      - /run/desktop/mnt/host/wslg/.X11-unix:/tmp/.X11-unix:ro
+    stdin_open: true
+    tty: true
+    restart: 'no'

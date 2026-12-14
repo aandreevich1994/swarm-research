@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "hover_3m",
+  "world": "swarm_test",
+  "vehicle": "x500_0",
+  "mission": {
+    "type": "waypoints",
+    "tolerance_m": 0.45,
+    "hold_s": 5,
+    "timeout_s": 40,
+    "points": [
+      {"name": "hover", "ned": [0, 0, -3]}
+    ]
+  }
+}

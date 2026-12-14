@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "world": "swarm_test",
+  "agents": [
+    {
+      "id": "d_1",
+      "vehicle": "px4_x500",
+      "spawn": [
+        -4.4,
+        2.5,
+        0.0
+      ]
+    },
+    {
+      "id": "d_2",
+      "vehicle": "px4_x500",
+      "spawn": [
+        -1.9,
+        2.5,
+        0.0
+      ]
+    },
+    {
+      "id": "d_3",
+      "vehicle": "px4_x500",
+      "spawn": [
+        1.2,
+        2.7,
+        0.0
+      ]
+    }
+  ]
+}

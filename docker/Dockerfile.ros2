@@ -1,0 +1,35 @@
+FROM ros:jazzy-ros-base
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git cmake g++ make pkg-config python3-colcon-common-extensions \
+    python3-opencv python3-numpy \
+    ros-jazzy-cv-bridge ros-jazzy-sensor-msgs-py ros-jazzy-ros-gz-bridge \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python3 -c 'import cv2; assert hasattr(cv2, "aruco")'
+
+# PX4 v1.16 SITL speaks the v2.x Micro XRCE-DDS protocol.
+RUN git clone --depth 1 --branch v2.4.3 \
+    https://github.com/eProsima/Micro-XRCE-DDS-Agent.git /tmp/micro-xrce-agent \
+    && cmake -S /tmp/micro-xrce-agent -B /tmp/micro-xrce-agent/build \
+       -DCMAKE_BUILD_TYPE=Release \
+    && cmake --build /tmp/micro-xrce-agent/build -j 2 \
+    && cmake --install /tmp/micro-xrce-agent/build \
+    && ldconfig \
+    && rm -rf /tmp/micro-xrce-agent
+
+# Use exactly the message definitions of the PX4 firmware release.
+RUN mkdir -p /opt/px4_ws/src \
+    && git clone --depth 1 --branch release/1.16 \
+       https://github.com/PX4/px4_msgs.git /opt/px4_ws/src/px4_msgs \
+    && bash -lc 'source /opt/ros/jazzy/setup.bash && cd /opt/px4_ws && colcon build --packages-select px4_msgs'
+
+RUN printf '%s\n' \
+    'source /opt/ros/jazzy/setup.bash' \
+    'source /opt/px4_ws/install/setup.bash' \
+    > /etc/profile.d/swarm_ros.sh
+ENV BASH_ENV=/etc/profile.d/swarm_ros.sh
+RUN bash -lc 'test -x /opt/ros/jazzy/lib/ros_gz_bridge/parameter_bridge && python3 -c "from cv_bridge import CvBridge; from px4_msgs.msg import VehicleStatus; import cv2; assert hasattr(cv2, \"aruco\")"'
+LABEL swarm.aruco.runtime="1"
+WORKDIR /workspace/ros2_ws

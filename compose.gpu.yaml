@@ -1,0 +1,13 @@
+# Optional GPU rendering for Gazebo through WSLg Mesa D3D12.
+# Use with the project's existing Compose files. Does not modify them.
+services:
+  gazebo:
+    devices:
+      - /dev/dxg:/dev/dxg
+    volumes:
+      - /usr/lib/wsl:/usr/lib/wsl:ro
+    environment:
+      LIBGL_ALWAYS_SOFTWARE: "0"
+      GALLIUM_DRIVER: d3d12
+      MESA_D3D12_DEFAULT_ADAPTER_NAME: NVIDIA
+      LD_LIBRARY_PATH: /usr/lib/wsl/lib

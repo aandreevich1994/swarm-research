@@ -1,0 +1,7 @@
+{
+  "id": "swarm_field",
+  "type": "world",
+  "name": "Swarm Field — grass, trees and brick walls",
+  "entrypoint": "world.sdf",
+  "description": "200 × 200 m field; static obstacles; local textures"
+}

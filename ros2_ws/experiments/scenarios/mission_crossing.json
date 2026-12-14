@@ -1,0 +1,141 @@
+{
+  "version": 2,
+  "name": "mission_crossing",
+  "description": "Интерактивная миссия с посадочными площадками",
+  "world": "swarm_test",
+  "type": "fleet_mission",
+  "required_agents": 3,
+  "hold_s": 1.0,
+  "tolerance_m": 0.35,
+  "waypoint_timeout_s": 90.0,
+  "avoidance": true,
+  "spawn_snapshot": {
+    "drone_1": [
+      -4.4,
+      11.5,
+      0.0
+    ],
+    "drone_2": [
+      -1.9,
+      11.5,
+      0.0
+    ],
+    "drone_3": [
+      1.2,
+      11.7,
+      0.0
+    ]
+  },
+  "routes": {
+    "drone_1": [
+      {
+        "name": "takeoff",
+        "offset_ned": [
+          0,
+          0,
+          -3
+        ]
+      },
+      {
+        "name": "wp_1",
+        "offset_ned": [
+          -9.2,
+          -0.4,
+          -3
+        ]
+      },
+      {
+        "name": "pad",
+        "offset_ned": [
+          -9.5,
+          13.7,
+          -3
+        ]
+      }
+    ],
+    "drone_2": [
+      {
+        "name": "takeoff",
+        "offset_ned": [
+          0,
+          0,
+          -3
+        ]
+      },
+      {
+        "name": "wp_1",
+        "offset_ned": [
+          -11.7,
+          3.0,
+          -3
+        ]
+      },
+      {
+        "name": "wp_2",
+        "offset_ned": [
+          -10.5,
+          0.9,
+          -3
+        ]
+      },
+      {
+        "name": "wp_3",
+        "offset_ned": [
+          -12.6,
+          0.7,
+          -3
+        ]
+      },
+      {
+        "name": "pad",
+        "offset_ned": [
+          -12.5,
+          8.3,
+          -3
+        ]
+      }
+    ],
+    "drone_3": [
+      {
+        "name": "takeoff",
+        "offset_ned": [
+          0,
+          0,
+          -3
+        ]
+      },
+      {
+        "name": "wp_1",
+        "offset_ned": [
+          -6.4,
+          3.6,
+          -3
+        ]
+      },
+      {
+        "name": "wp_2",
+        "offset_ned": [
+          -9.1,
+          6.4,
+          -3
+        ]
+      },
+      {
+        "name": "wp_3",
+        "offset_ned": [
+          -13.2,
+          2.1,
+          -3
+        ]
+      },
+      {
+        "name": "pad",
+        "offset_ned": [
+          -10.7,
+          -9.0,
+          -3
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "name": "aruco_search",
+  "description": "Обследование полос и возврат каждого аппарата на собственный старт.",
+  "world": "swarm_field",
+  "type": "fleet_mission",
+  "hold_s": 1.0,
+  "tolerance_m": 0.5,
+  "waypoint_timeout_s": 90,
+  "avoidance": true,
+  "allocation": "survey",
+  "local_rules": "yield",
+  "aruco": {
+    "source": "gazebo"
+  },
+  "search": {
+    "target_id": 23
+  },
+  "scene_markers": [
+    {
+      "id": 7,
+      "xy": [
+        -9,
+        -7
+      ]
+    },
+    {
+      "id": 23,
+      "xy": [
+        -1,
+        -14
+      ]
+    }
+  ],
+  "survey": {
+    "east_m": [
+      -9,
+      -5,
+      -1,
+      3,
+      7
+    ],
+    "north_m": [
+      -3,
+      -18
+    ]
+  }
+}
